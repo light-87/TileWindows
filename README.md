@@ -10,7 +10,7 @@ I made it because I run 8 to 10 coding sessions across two monitors and got tire
 
 ## Get it
 
-1. Download `TileWindows.exe` from [Releases](../../releases/latest). It's 17 KB. No installer, no account, no telemetry.
+1. Download `TileWindows.exe` from [Releases](../../releases/latest). It's 18 KB. No installer, no account, no telemetry.
 2. Run it. A tiny grid icon shows up in the tray.
 3. Press F6.
 
