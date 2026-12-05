@@ -10,7 +10,7 @@ I made it because I run 8 to 10 coding sessions across two monitors and got tire
 
 ## Get it
 
-1. Download `TileWindows.exe` from [Releases](../../releases/latest). It's 18 KB. No installer, no account, no telemetry.
+1. Download `TileWindows.exe` from [Releases](../../releases/latest). It's 39 KB. No installer, no account, no telemetry.
 2. Run it. A tiny grid icon shows up in the tray.
 3. Press F6.
 
@@ -19,6 +19,20 @@ Want it on every boot? Right-click the tray icon and tick **Start with Windows**
 SmartScreen will probably clutch its pearls, because the exe isn't code-signed (signing costs money and this is free). Click **More info**, then **Run anyway**. If you don't trust random exes from the internet, good instinct. The whole app is one C# file: read it, then run `build.cmd`, which compiles it in about two seconds with the compiler that already ships with Windows. The release exe is built from this exact code by [GitHub Actions](.github/workflows/build.yml).
 
 Needs Windows 10 (1703 or newer) or Windows 11.
+
+### Defender called it a trojan?
+
+On some PCs, Microsoft Defender flags TileWindows as `Trojan:Win32/Cloxer`. That's a false positive. Defender sees a tiny unsigned exe it has never met, which starts with Windows and moves other apps' windows around. Moving windows around is the entire job.
+
+Don't take my word for it:
+
+- Read [`src/TileWindows.cs`](src/TileWindows.cs). There's no network code in it at all. It writes exactly two things: its own "Start with Windows" entry when you tick that box, and a test report in `%TEMP%` when you run it with `--dry-run` or `--only`.
+- Check that your download is the file GitHub Actions built. Run `certutil -hashfile TileWindows.exe SHA256` and compare the result with the SHA-256 in the release notes.
+- Or skip the trust exercise and run `build.cmd`. A file you compiled yourself is yours.
+
+If Defender already deleted it, open Windows Security, go to **Virus & threat protection > Protection history**, pick the TileWindows entry and choose **Restore**.
+
+From v1.0.1 the exe carries its name, version, publisher and icon, which makes a false alarm less likely. Until the file is code-signed, it can still happen.
 
 ## Options
 

@@ -7,6 +7,6 @@ if not exist "%CSC%" (
   echo Can't find %CSC%
   exit /b 1
 )
-"%CSC%" /nologo /optimize+ /target:winexe /platform:x64 /out:"%~dp0TileWindows.exe" "%~dp0src\TileWindows.cs"
+"%CSC%" /nologo /optimize+ /target:winexe /platform:x64 /win32icon:"%~dp0src\TileWindows.ico" /win32manifest:"%~dp0src\TileWindows.manifest" /out:"%~dp0TileWindows.exe" "%~dp0src\TileWindows.cs"
 if errorlevel 1 exit /b 1
 echo Built %~dp0TileWindows.exe

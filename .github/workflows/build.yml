@@ -31,4 +31,8 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" TileWindows.exe --title "TileWindows $GITHUB_REF_NAME" --generate-notes
+        # The checksum goes in the notes so anyone can confirm their download is this build.
+        run: |
+          sha=$(sha256sum TileWindows.exe | cut -d' ' -f1)
+          printf 'SHA-256 of `TileWindows.exe`: `%s`\n\nCheck your copy with `certutil -hashfile TileWindows.exe SHA256`.\n' "$sha" > notes.md
+          gh release create "$GITHUB_REF_NAME" TileWindows.exe --title "TileWindows $GITHUB_REF_NAME" --notes-file notes.md --generate-notes

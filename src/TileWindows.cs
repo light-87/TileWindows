@@ -28,6 +28,17 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
+using System.Reflection;
+
+// Shown in the exe's Properties > Details tab, so the file says what it is and who made it.
+[assembly: AssemblyTitle("TileWindows")]
+[assembly: AssemblyDescription("TileWindows: one key tiles every open window into an equal grid")]
+[assembly: AssemblyCompany("light-87")]
+[assembly: AssemblyProduct("TileWindows")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 light-87. MIT License. github.com/light-87/TileWindows")]
+[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyFileVersion("1.0.1.0")]
+[assembly: AssemblyInformationalVersion("1.0.1")]
 
 static class Program
 {
